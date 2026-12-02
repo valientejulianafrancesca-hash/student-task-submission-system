@@ -2,14 +2,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   const rows = document.getElementById("submissionRows");
   if (rows) {
     try {
-      const { submissions } = await api("/api/submissions/teacher");
-      document.getElementById("submissionCount").textContent = submissions.length;
-      document.getElementById("pendingCount").textContent = submissions.filter(s => s.status !== "Reviewed").length;
-      rows.innerHTML = submissions.length ? submissions.map(item => `
-        <tr><td>${escapeHTML(item.taskTitle)}</td><td>${escapeHTML(item.studentId)}</td>
-        <td>${formatDate(item.submittedAt)}</td><td><span class="status ${String(item.status).toLowerCase()}">${escapeHTML(item.status)}</span></td>
-        <td><a class="text-link" href="/pages/submission-view.html?id=${item.id}">Review</a></td></tr>`).join("")
-        : '<tr><td colspan="5" class="empty-state">No submissions yet.</td></tr>';
+      const { monitoring } = await api("/api/submissions/teacher/monitoring");
+      document.getElementById("monitorPendingCount").textContent = monitoring.filter(item => item.status === "Pending").length;
+      document.getElementById("monitorSubmittedCount").textContent = monitoring.filter(item => item.status === "Submitted").length;
+      document.getElementById("monitorLateCount").textContent = monitoring.filter(item => item.status === "Late").length;
+      rows.innerHTML = monitoring.length ? monitoring.map(item => `
+        <tr><td>${escapeHTML(item.taskTitle)}</td><td>${escapeHTML(item.studentName)} (#${escapeHTML(item.studentId)})</td>
+        <td>${item.submittedAt ? formatDate(item.submittedAt) : "—"}</td>
+        <td><span class="status ${String(item.status).toLowerCase()}">${escapeHTML(item.status)}</span></td>
+        <td>${item.submissionId ? `<a class="text-link" href="/pages/submission-view.html?id=${item.submissionId}">Review</a>` : '<span class="muted">Not submitted</span>'}</td></tr>`).join("")
+        : '<tr><td colspan="5" class="empty-state">No student activities to monitor yet.</td></tr>';
     } catch (error) { rows.innerHTML = `<tr><td colspan="5">${escapeHTML(error.message)}</td></tr>`; }
   }
 
