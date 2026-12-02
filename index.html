@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STSMS | Student Task Management</title>
+  <link rel="stylesheet" href="/css/base.css">
+</head>
+<body>
+  <div class="loading-screen">Loading STSMS...</div>
+  <script>
+    fetch("/api/auth/me").then(r => r.json()).then(data => {
+      if (!data.user) location.href = "/pages/login.html";
+      else location.href = data.user.role === "Teacher"
+        ? "/pages/teacher-dashboard.html"
+        : "/pages/student-dashboard.html";
+    }).catch(() => location.href = "/pages/login.html");
+  </script>
+</body>
+</html>
