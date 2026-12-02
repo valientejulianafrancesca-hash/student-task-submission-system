@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard | STSMS</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"> <span class="brand-mark small">S</span> STSMS</a>
+    <div class="top-actions"><span id="userName" class="muted"></span><button id="logoutBtn" class="button outline small-button">Log out</button></div>
+  </header>
+  <main class="container">
+    <section class="page-heading">
+      <div><p class="eyebrow">TEACHER WORKSPACE</p><h1>Teacher Dashboard</h1><p class="muted">Create activities and keep track of student work.</p></div>
+      <a class="button primary" href="/pages/task-form.html">+ Create activity</a>
+    </section>
+    <section class="stats-grid">
+      <article class="stat-card"><span class="muted">Activities</span><strong id="taskCount">0</strong></article>
+      <article class="stat-card"><span class="muted">Submissions</span><strong id="submissionCount">0</strong></article>
+      <article class="stat-card"><span class="muted">Awaiting review</span><strong id="pendingCount">0</strong></article>
+    </section>
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Your activities</h2><p class="muted">Activities you have created.</p></div></div>
+      <div id="taskList" class="task-list"><p class="muted">Loading activities...</p></div>
+    </section>
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Student submissions</h2><p class="muted">Review work and provide feedback.</p></div></div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Activity</th><th>Student ID</th><th>Submitted</th><th>Status</th><th>Feedback</th></tr></thead>
+        <tbody id="submissionRows"><tr><td colspan="5" class="muted">Loading submissions...</td></tr></tbody></table>
+      </div>
+    </section>
+  </main>
+  <script src="/js/api.js"></script><script src="/js/auth.js"></script><script src="/js/tasks.js"></script><script src="/js/submissions.js"></script>
+</body>
+</html>
