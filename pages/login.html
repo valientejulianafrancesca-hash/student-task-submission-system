@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | STSMS</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div class="brand-mark">S</div>
+    <p class="eyebrow">CLASSROOM MANAGEMENT</p>
+    <h1>Welcome back</h1>
+    <p class="muted">Sign in to manage or view your classroom activities.</p>
+    <form id="loginForm">
+      <label>Email address</label>
+      <input type="email" name="email" placeholder="you@example.com" required>
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Enter your password" required>
+      <button class="button primary full" type="submit">Sign in</button>
+      <p id="message" class="form-message"></p>
+    </form>
+    <div class="demo-box">
+      <strong>Demo accounts</strong>
+      <span>Teacher: teacher@test.com / teacher123</span>
+      <span>Student: student@test.com / student123</span>
+    </div>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

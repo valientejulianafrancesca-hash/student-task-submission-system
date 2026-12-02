@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Activity | STSMS</title><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/pages/teacher-dashboard.html"><span class="brand-mark small">S</span> STSMS</a><a class="button outline small-button" href="/pages/teacher-dashboard.html">Back to dashboard</a></header>
+  <main class="narrow-container">
+    <section class="page-heading"><div><p class="eyebrow">TEACHER WORKSPACE</p><h1 id="formTitle">Create activity</h1><p class="muted">Provide the details and deadline for your classroom activity.</p></div></section>
+    <form id="taskForm" class="panel form-panel">
+      <label>Activity title</label><input name="title" required maxlength="100" placeholder="e.g. Chapter 1 Worksheet">
+      <label>Description and instructions</label><textarea name="description" rows="6" required placeholder="Write the activity instructions..."></textarea>
+      <label>Deadline</label><input type="date" name="deadline" required>
+      <p id="message" class="form-message"></p>
+      <button class="button primary" type="submit">Save activity</button>
+    </form>
+  </main>
+  <script src="/js/api.js"></script><script src="/js/auth.js"></script><script src="/js/tasks.js"></script>
+</body>
+</html>
