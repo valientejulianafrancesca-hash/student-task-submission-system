@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard | STSMS</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"> <span class="brand-mark small">S</span> STSMS</a>
+    <div class="top-actions"><span id="userName" class="muted"></span><button id="logoutBtn" class="button outline small-button">Log out</button></div>
+  </header>
+  <main class="container">
+    <section class="page-heading">
+      <div><p class="eyebrow">TEACHER WORKSPACE</p><h1>Teacher Dashboard</h1><p class="muted">Create activities and keep track of student work.</p></div>
+      <a class="button primary" href="/pages/task-form.html">+ Create activity</a>
+    </section>
+    <section class="stats-grid monitoring-stats">
+      <article class="stat-card"><span class="muted">Activities</span><strong id="taskCount">0</strong></article>
+      <article class="stat-card"><span class="muted">Pending</span><strong id="monitorPendingCount">0</strong></article>
+      <article class="stat-card"><span class="muted">Submitted</span><strong id="monitorSubmittedCount">0</strong></article>
+      <article class="stat-card"><span class="muted">Late</span><strong id="monitorLateCount">0</strong></article>
+    </section>
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Your activities</h2><p class="muted">Activities you have created.</p></div></div>
+      <div id="taskList" class="task-list"><p class="muted">Loading activities...</p></div>
+    </section>
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Submission status monitoring</h2><p class="muted">Track every student's status for your activities, including missing and late work.</p></div></div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Activity</th><th>Student</th><th>Submitted</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="submissionRows"><tr><td colspan="5" class="muted">Loading submission statuses...</td></tr></tbody></table>
+      </div>
+    </section>
+  </main>
+  <script src="/js/api.js"></script><script src="/js/auth.js"></script><script src="/js/tasks.js"></script><script src="/js/submissions.js"></script>
+</body>
+</html>
